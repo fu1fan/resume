@@ -1,0 +1,102 @@
+% !TeX TS-program = xelatex
+
+\documentclass{resume}
+\ResumeName{傅逸凡}
+
+% 如果想插入照片，请使用以下两个库。
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\usepackage{bm}
+\usepackage{xcolor}
+
+\definecolor{accent}{RGB}{139,0,0}
+\newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}      % 内容高亮
+
+\begin{document}
+
+\ResumeContacts{
+  (+86)\,139-8184-1215,%
+  \ResumeUrl{mailto:fu1fan@my.swjtu.edu.cn}{fu1fan@my.swjtu.edu.cn},%
+  % \ResumeUrl{https:  //blog.fkynjyq.com}{blog.fkynjyq.com} \footnote{下划线内容包含超链接。},%
+  QQ:\,3084943605,%
+  微信:\,\_fu1fan
+}
+
+% 如果想插入照片，请取消此代码的注释。
+% 但是默认不推荐插入照片，因为这不是简历的重点。
+% 如果默认的照片插入格式不能满足你的需求，你可以尝试调整照片的大小，或者使用其他的插入照片的方法。
+% 不然，也可以先渲染 PDF 简历，然后用其他工具在 PDF 上叠加照片。
+\begin{tikzpicture}[remember picture, overlay]
+  \node [anchor=north east, inner sep=1cm]  at (current page.north east) 
+     {\includegraphics[width=2cm]{photo.jpg}};
+\end{tikzpicture}
+
+\ResumeTitle
+
+
+\section{教育经历}
+\ResumeItem
+{西南交通大学}
+[\textnormal{电子信息工程，电气工程学院|}  本科在读]
+[2023.09—2027.06（预计）]
+\noindent
+\textbf{GPA:} \hl{3.78/4.0} \quad 方向排名: \hl{2/63 (3\%)}\footnote{预估，含加分} \quad 学科均分: \hl{90.06} \quad CET-4: \hl{623} \quad CET-6: \hl{573}\\
+\textbf{政治面貌:} 中共预备党员\\
+\textbf{主修课程:} 数字系统设计与FPGA(\hl{98})、MCU系统综合实验(\hl{98})、软件综合设计(\hl{96})、数据结构(\hl{96})\\
+\textbf{校内荣誉:}多次获得一等综合奖学金、三好学生、优秀共青团员与优秀共青团干部等奖项
+
+
+\section{项目经历}
+\ResumeItem{基于FPGA的磁悬浮气隙辨识与无气隙传感器控制}
+[国家级SRTP]
+[2025.05—2026.05（预计）]
+\begin{itemize}
+    \item \textbf{项目简介:} 面向磁悬浮系统气隙无传感器辨识难题，通过围绕磁悬浮系统中电磁量间关系构建解析冗余，设计基于电磁信号的\hl{TCN气隙软测量模型及FPGA实时部署}方案。最终模型实现$MAE=1.364\ ADC\,counts\ (约0.011\,mm)$，单次在线推理时延17.24\,$\mu s$，满足$10\,kHz$实时控制要求。
+    \item \textbf{负责工作:} 设计并调试集成ZYNQ SoC、磁悬浮功率驱动、信号处理前端及ADC采样电路的一体式磁悬浮实验主板；在多种悬浮工况下采集数据，利用\hl{PyTorch}训练\hl{TCN网络}实现气隙准确辨识；通过\hl{Vitis HLS}将TCN模型部署至ZYNQ SoC的PL端，实现在线实时推理。
+    \item \textbf{项目成果:} 以第一作者撰写\textbf{《Real-Time Indirect Air-Gap Soft Sensing for Magnetic Levitation via FPGA-Accelerated Temporal Convolutional Networks》}，目前《IEEE Transactions on Magnetics》在投。
+\end{itemize}
+
+\ResumeItem{基于在线式EIS检测的锂电池安全与寿命评估系统}
+[国家级SRTP]
+[2023.12—2025.05]
+\begin{itemize}
+    \item \textbf{项目简介:} 提出基于在线式EIS检测的锂电池安全与寿命评估方案，构建集阻抗测量、远程通信、可视化交互与SOH智能预测于一体的嵌入式平台；系统实现\hl{\,1\,Hz--2\,kHz宽频复阻抗检测}，SOH预测准确率超过$90\,\%$。
+    \item \textbf{负责工作:} 设计并调试\hl{阻抗测量模拟电路}，经反复迭代实现$2\,\%$阻抗测量精度\footnote{该数据在1kHz频率下与市售阻抗测量设备对比获得}；基于STM32 Stellar系列车规级MCU进行嵌入式系统设计，利用Flask与Vue3搭建可视化界面，形成完整的物联网阻抗在线测量系统。
+    \item \textbf{项目成果:} 获得\hl{国家级SRTP优秀结题}；作为队长带队参加第七届全国大学生嵌入式芯片与系统设计竞赛，获\hl{全国总决赛一等奖}与\hl{ST杯}(ST赛道最高级别特殊奖项，仅评选两支队伍)，并接受\hl{\ResumeUrl{https://mp.weixin.qq.com/s/D0Y79leizWseVF0QwkZuRQ}{ST公司专题采访}}\footnote{下划线内容包含超链接}。
+\end{itemize}
+
+\ResumeItem{简易以太网双绞线测试仪}
+[\,\,2025年全国大学生电子设计大赛]
+[2025.08]
+\begin{itemize}
+    \item \textbf{项目简介:} 融合\hl{四线精密电桥与扫频驻波分析}的双/单端检测方案，实现双绞线线序识别、线缆类型判断、阻抗测量、线长估计与短路定位；系统测试结果显示，线路阻抗测量最大相对误差$2.3\,\%$、长度测量最大相对误差$1.3\,\%$。
+    \item \textbf{负责工作:} 作为团队队长\hl{统筹作品整体方案}；提出基于驻波法的线缆长度单端测量方案；提出采用四线电桥测量导线电阻的方案，并将测量精度校准至$0.1\,m\Omega$级别；赛前设计并调试如四线高精度电桥等模块。
+    \item \textbf{项目成果:} \hl{四川赛区作品指标最高}\footnote{信息由竞赛导师通过内部渠道获得}；获得2025年全国大学生电子设计竞赛\hl{国家级二等奖}。
+\end{itemize}
+
+
+\section{竞赛经历}
+\ResumeItem{第七届全国大学生嵌入式芯片与系统设计大赛}
+[国家级一等奖、ST杯]
+[2024.08, \textbf{大一}]
+\ResumeItem{全国大学生电子设计竞赛模拟电子系统设计专题赛}
+[国家级二等奖]
+[2024.08, \textbf{大一}]
+\ResumeItem{第八届全国大学生芯片与系统设计大赛}
+[国家级一等奖，蝉联]
+[2025.08, \textbf{大二}]
+\ResumeItem{全国大学生电子设计竞赛}
+[国家级二等奖]
+[2025.08, \textbf{大二}]
+
+
+\section{自我评价}
+\noindent
+\textbf{综合素质:} 学习能力强，能够在\hl{3--5天}内独立掌握一门新技术或专业软件。\\
+\textbf{学术能力:} 具备独立查阅外文文献、复现论文及\hl{英文论文写作}能力，熟练使用Matlab、Zotero、LaTeX等学术工具。\\
+\textbf{技术能力:} 兼具\hl{软硬件开发能力}，具备独立完成从原理图设计到应用代码编写的\hl{全栈嵌入式开发}能力；熟悉 Vitis 工具链，可独立进行\hl{Zynq PS/PL协同开发}；熟练掌握Python、C，了解 C++、C\#; 熟悉 PyTorch，可独立推进\hl{机器学习项目}；熟练使用Linux系统，了解Conda、Docker等常用开发技术。\\
+\textbf{学生工作:} 团队合作、管理能力强，先后任职学院辩论队队长、\hl{校电子科技协会会长}，同时负责\hl{竞赛实验室管理、培训}；表达与沟通能力强，两次独立制作演示文稿并上台答辩，并成功申请国创SRTP。
+
+
+\end{document}
